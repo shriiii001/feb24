@@ -4,8 +4,8 @@ from stable_baselines3 import PPO
 import os
 
 # CONFIGURATION
-MODEL_PATH = "trained/BVR_Evasive_PPO_2400000.zip" # Change to latest checkpoint
-EPISODES = 1
+MODEL_PATH = "trained/BVR_Evasive_Expert_PPO_6000000.zip" 
+EPISODES = 5
 
 def evaluate():
     if not os.path.exists(MODEL_PATH):

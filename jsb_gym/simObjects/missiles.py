@@ -61,7 +61,7 @@ class AAMBVR(FDMObject):
             lat = carrier_aircraft.simObj.get_lat_gc_deg()
             long = carrier_aircraft.simObj.get_long_gc_deg()
             alt = carrier_aircraft.simObj.get_altitude()
-            vel = carrier_aircraft.simObj.get_mach()
+            vel = carrier_aircraft.simObj.get_true_airspeed() # Corrected: Use TAS in m/s
             heading = carrier_aircraft.simObj.get_psi()
 
             self.reset(lat, long, alt, vel, heading)

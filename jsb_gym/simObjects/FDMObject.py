@@ -101,6 +101,42 @@ class FDMObject(object):
     def set_throttle(self, cmd):
         self.fdm['fcs/throttle-cmd-norm'] = cmd
 
+    def get_gload(self):
+        # Vertical load factor relative to the aircraft's body Z axis (in Gs)
+        try:
+            # Standard JSBSim property for vertical load factor
+            if 'accelerations/n-z-cg' in self.fdm:
+                return self.fdm['accelerations/n-z-cg']
+            else:
+                # If only fps^2 is available, convert to Gs
+                return self.fdm['accelerations/n-z-cg-fps'] / 32.17
+        except Exception:
+            # Fallback
+            try:
+                return self.fdm['accelerations/Nz']
+            except:
+                return 1.0 # Default to 1G if failed
+
+    def get_wind_velocity_north(self):
+        return f2m(self.fdm['atmosphere/u-wind-fps'])
+
+    def get_wind_velocity_east(self):
+        return f2m(self.fdm['atmosphere/v-wind-fps'])
+
+    def get_wind_velocity_down(self):
+        return f2m(self.fdm['atmosphere/w-wind-fps'])
+
+    def get_specific_excess_power(self):
+        try:
+            v_fps = self.fdm['velocities/vt-fps']
+            h_dot_fps = self.fdm['velocities/h-dot-fps']
+            v_dot_fps = self.fdm['accelerations/v-dot-fps']
+            g = 32.17
+            ps_fps = h_dot_fps + (v_fps / g) * v_dot_fps
+            return f2m(ps_fps)
+        except Exception:
+            return 0.0
+
 
     def print_status(self):
         print(f"Time: {self.get_sim_time_sec():.1f} s, Lat: {self.get_lat_gc_deg():.4f} deg, Long: {self.get_long_gc_deg():.4f} deg, Alt: {self.get_altitude():.1f} m, Mach: {self.get_mach():.3f}, Heading: {self.get_psi():.1f} deg")
